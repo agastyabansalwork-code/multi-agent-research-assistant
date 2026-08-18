@@ -53,22 +53,3 @@ streamlit run app.py
 # labelled placeholder):
 streamlit run app.py
 ```
-
-## How to explain this in 90 seconds
-"I built a multi-agent pipeline with LangGraph — a Planner agent breaks a
-broad business question into four sub-questions covering market,
-competition, risk, and financials. Each sub-question goes to an independent
-Research agent that does a live web search and reasons over the results.
-A Synthesizer agent then merges all four findings into one structured memo
-with an executive summary and recommendation. It's built as an actual state
-graph, not a single long prompt, so I can inspect or extend each step —
-for example, adding a branch that triggers deeper risk research if the
-risk section flags something serious. I used Ollama for the local LLM so
-the whole thing runs free with no API key."
-
-## What to say if asked "did you use ChatGPT/OpenAI for this?"
-No — every model call goes through a swappable client (`llm_client.py`)
-that talks to a **local, free, open-source model via Ollama**, not a paid
-API. That was a deliberate choice to keep the project fully free to build
-and run, and it maps directly onto how MathCo's JD talks about "emerging
-AI frameworks" rather than any single vendor.
